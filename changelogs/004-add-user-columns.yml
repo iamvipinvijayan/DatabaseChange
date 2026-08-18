@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: vipin
+      comment: Add profile columns to users table
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: first_name
+                  type: varchar(100)
+              - column:
+                  name: last_name
+                  type: varchar(100)
+              - column:
+                  name: phone
+                  type: varchar(20)
+              - column:
+                  name: avatar_url
+                  type: varchar(500)
+              - column:
+                  name: role
+                  type: varchar(30)
+                  defaultValue: customer
+      rollback:
+        - dropColumn:
+            tableName: users
+            columnName: first_name
+        - dropColumn:
+            tableName: users
+            columnName: last_name
+        - dropColumn:
+            tableName: users
+            columnName: phone
+        - dropColumn:
+            tableName: users
+            columnName: avatar_url
+        - dropColumn:
+            tableName: users
+            columnName: role

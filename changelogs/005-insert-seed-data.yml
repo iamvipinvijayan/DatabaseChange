@@ -1,0 +1,117 @@
+databaseChangeLog:
+  - changeSet:
+      id: 5
+      author: vipin
+      comment: Insert seed data for development
+      context: dev
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: admin
+              - column:
+                  name: email
+                  value: admin@example.com
+              - column:
+                  name: password_hash
+                  value: "$2b$12$placeholder_hash_admin"
+              - column:
+                  name: first_name
+                  value: Admin
+              - column:
+                  name: last_name
+                  value: User
+              - column:
+                  name: role
+                  value: admin
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: johndoe
+              - column:
+                  name: email
+                  value: john@example.com
+              - column:
+                  name: password_hash
+                  value: "$2b$12$placeholder_hash_john"
+              - column:
+                  name: first_name
+                  value: John
+              - column:
+                  name: last_name
+                  value: Doe
+              - column:
+                  name: role
+                  value: customer
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: name
+                  value: Wireless Keyboard
+              - column:
+                  name: description
+                  value: Ergonomic wireless keyboard with backlit keys
+              - column:
+                  name: price
+                  valueNumeric: 79.99
+              - column:
+                  name: stock_quantity
+                  valueNumeric: 150
+              - column:
+                  name: category
+                  value: Electronics
+              - column:
+                  name: sku
+                  value: ELEC-KB-001
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: name
+                  value: USB-C Hub
+              - column:
+                  name: description
+                  value: 7-in-1 USB-C hub with HDMI and ethernet
+              - column:
+                  name: price
+                  valueNumeric: 49.99
+              - column:
+                  name: stock_quantity
+                  valueNumeric: 300
+              - column:
+                  name: category
+                  value: Electronics
+              - column:
+                  name: sku
+                  value: ELEC-HB-002
+        - insert:
+            tableName: products
+            columns:
+              - column:
+                  name: name
+                  value: Standing Desk Mat
+              - column:
+                  name: description
+                  value: Anti-fatigue standing desk mat
+              - column:
+                  name: price
+                  valueNumeric: 34.50
+              - column:
+                  name: stock_quantity
+                  valueNumeric: 75
+              - column:
+                  name: category
+                  value: Office
+              - column:
+                  name: sku
+                  value: OFFC-MT-001
+      rollback:
+        - delete:
+            tableName: products
+        - delete:
+            tableName: users

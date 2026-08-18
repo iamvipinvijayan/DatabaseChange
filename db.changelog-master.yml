@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - include:
+      file: changelogs/001-create-users-table.yml
+  - include:
+      file: changelogs/002-create-products-table.yml
+  - include:
+      file: changelogs/003-create-orders-table.yml
+  - include:
+      file: changelogs/004-add-user-columns.yml
+  - include:
+      file: changelogs/005-insert-seed-data.yml
+  - include:
+      file: changelogs/006-create-indexes.yml
+  - include:
+      file: changelogs/007-add-constraints.yml

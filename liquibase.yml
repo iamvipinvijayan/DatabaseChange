@@ -1,0 +1,8 @@
+changeLogFile: db.changelog-master.yml
+url: jdbc:postgresql://localhost:5432/myapp_db
+username: postgres
+password: postgres
+driver: org.postgresql.Driver
+liquibase:
+  hub:
+    mode: off

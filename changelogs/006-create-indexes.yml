@@ -1,0 +1,79 @@
+databaseChangeLog:
+  - changeSet:
+      id: 6
+      author: vipin
+      comment: Create performance indexes
+      changes:
+        - createIndex:
+            indexName: idx_users_email
+            tableName: users
+            columns:
+              - column:
+                  name: email
+        - createIndex:
+            indexName: idx_users_username
+            tableName: users
+            columns:
+              - column:
+                  name: username
+        - createIndex:
+            indexName: idx_products_category
+            tableName: products
+            columns:
+              - column:
+                  name: category
+        - createIndex:
+            indexName: idx_products_sku
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+        - createIndex:
+            indexName: idx_orders_user_id
+            tableName: orders
+            columns:
+              - column:
+                  name: user_id
+        - createIndex:
+            indexName: idx_orders_status
+            tableName: orders
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            indexName: idx_order_items_order_id
+            tableName: order_items
+            columns:
+              - column:
+                  name: order_id
+        - createIndex:
+            indexName: idx_order_items_product_id
+            tableName: order_items
+            columns:
+              - column:
+                  name: product_id
+      rollback:
+        - dropIndex:
+            indexName: idx_order_items_product_id
+            tableName: order_items
+        - dropIndex:
+            indexName: idx_order_items_order_id
+            tableName: order_items
+        - dropIndex:
+            indexName: idx_orders_status
+            tableName: orders
+        - dropIndex:
+            indexName: idx_orders_user_id
+            tableName: orders
+        - dropIndex:
+            indexName: idx_products_sku
+            tableName: products
+        - dropIndex:
+            indexName: idx_products_category
+            tableName: products
+        - dropIndex:
+            indexName: idx_users_username
+            tableName: users
+        - dropIndex:
+            indexName: idx_users_email
+            tableName: users
